@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateando Ando Chile</title>
+<meta name="claude:search" content="Tienda online de Mateando Ando Chile, que vende yerba mate El Buen Pastor en cinco variedades y mates de acero con bombilla. El visitante elige productos, arma su pedido con la promoción 3 por 12.000 y copia o envía el pedido. Estilo rosado y fresco con fotos de producto, como una tienda de barrio en Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, cercana, de tienda chilena que reparte en Talca
+   IDEA: el escaparate de un almacén de yerbas: cada bolsa en su casilla de color
+   PICTURE: la fila de bolsas El Buen Pastor sobre un campo rosado del logo
+   COLOUR and TYPE: rosado Mateando (#d81b60 / #fde7f0), tinta café oscura, colores propios de cada bolsa; Montserrat + Nunito
+   LAYOUT: barra, portada, variedades, mates, beneficios, galería, pedido, pie */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8fb,#1d1218);--soft:light-dark(#fde7f0,#2b1a23);--card:light-dark(#ffffff,#261820);
+--ink:light-dark(#2a1a20,#f7e9ef);--mute:light-dark(#6e5560,#c9aebb);--pink:light-dark(#d81b60,#ff5c96);--pink2:#f06292;--line:light-dark(#f3cddd,#45293a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}img{display:block;max-width:100%}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--pink);color:#fff;font:700 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #f8bbd0;outline-offset:2px}
+.price{white-space:nowrap;font:800 22px Montserrat,sans-serif}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--pink);font:800 15px Montserrat,sans-serif;letter-spacing:.12em}
+.brand img{width:44px;height:36px;border-radius:8px;object-fit:cover}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.nav a{flex:none;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:10px}
+.nav a:hover{background:var(--soft)}
+.cartbtn{min-height:42px;padding:0 16px}
+.cartbtn b{background:#fff;color:var(--pink);border-radius:99px;padding:0 8px;font-size:13px}
+@media(max-width:720px){.nav{order:3;width:100%;margin:0}.brand{margin-right:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio"><img src="img/logo.png" alt="Logo Mateando Ando">MATEANDO ANDO</a>
+  <nav class="nav"><a href="#yerbas">Yerbas</a><a href="#mates">Mates</a><a href="#beneficios">Beneficios</a><a href="#pedido">Pedido</a></nav>
+  <a class="btn ghost cartbtn" href="https://www.instagram.com/mateando.ando.chile/" target="_blank" rel="noopener" aria-label="Instagram de Mateando Ando" style="padding:0 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <a class="btn cartbtn" href="#pedido">Pedido <b id="count">0</b></a>
+</div></header>
+
+<style>
+.hero{background:var(--soft);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);color:var(--ink)}
+.hero h1 span{display:block;color:var(--pink);font-size:.5em;letter-spacing:.2em;margin-bottom:12px}
+.hero .lead{color:var(--mute)}
+.promo{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+.chip small{display:block;color:var(--mute);font-weight:700}
+.chip.hot{border-color:var(--pink);background:var(--pink);color:#fff}.chip.hot small{color:#ffe0ec}
+.heroimg{position:relative;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -20px rgba(216,27,96,.45)}
+.heroimg img{width:100%;aspect-ratio:1.75;object-fit:cover}
+.leaf{position:absolute;right:-60px;top:-60px;width:260px;opacity:.12;pointer-events:none}
+.where{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--ink)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.heroimg{order:-1}}
+</style>
+<section class="hero band" id="inicio">
+  <svg class="leaf" viewBox="0 0 100 100" aria-hidden="true"><path fill="#d81b60" d="M50 5C20 10 5 35 10 60c4 20 22 35 45 35 25 0 40-20 38-45C90 25 75 2 50 5zM30 40a6 6 0 1 1 0 .1zm30-15a6 6 0 1 1 0 .1zm5 35a6 6 0 1 1 0 .1z"/></svg>
+  <div class="wrap">
+    <div>
+      <h1><span>MATEANDO ANDO CHILE</span>Yerba mate El Buen Pastor, para cada ronda</h1>
+      <p class="lead">Cinco variedades de 500 g y mates de acero con bombilla. Elige tu favorita, arma tu pedido y lo coordinamos contigo.</p>
+      <div class="promo">
+        <div class="chip"><small>Yerba 500 g</small><span class="price">$4.500</span></div>
+        <div class="chip hot"><small>Promo 3 yerbas</small><span class="price">$12.000</span></div>
+        <div class="chip"><small>Mate + bombilla</small><span class="price">$19.990</span></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <a class="btn" href="#yerbas">Ver variedades</a>
+        <span class="where">📍 Entregas en Talca</span>
+      </div>
+    </div>
+    <div class="heroimg"><img src="img/hero.jpg" alt="Yerbas El Buen Pastor: Barbacuá, Menta Boldo, Suave y Cedrón Burrito"></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);box-shadow:0 10px 26px -18px rgba(80,20,40,.5)}
+.card .ph{aspect-ratio:4/5;background:var(--c);position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:12px;top:12px;background:#fff;color:#2a1a20;font:700 13px Montserrat,sans-serif;padding:5px 10px;border-radius:99px}
+.card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.mix{font-size:13px;font-weight:700;color:var(--ink);background:var(--soft);border-radius:10px;padding:6px 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:99px}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--pink);font:800 20px Montserrat;cursor:pointer;border-radius:99px}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.add{min-height:44px;padding:0 16px;font-size:15px}
+</style>
+<section class="band" id="yerbas"><div class="wrap">
+  <h2>Nuestras 5 variedades</h2>
+  <p class="lead">Cada bolsa trae 500 g. Mezcla las que quieras: cada 3 yerbas pagas $12.000.</p>
+  <div class="grid" id="yerbaGrid"></div>
+</div></section>
+
+<section class="band" id="mates" style="background:var(--soft)"><div class="wrap">
+  <h2>Mates El Buen Pastor</h2>
+  <p class="lead">Mate de acero con bombilla incluida, grabado con el logo. Elige tu color.</p>
+  <div class="grid" id="mateGrid"></div>
+</div></section>
+
+<style>
+.ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.bx{border:2px solid var(--line);border-radius:20px;padding:20px;background:var(--card);min-height:170px}
+.bx .ic{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:12px}
+.bx h3{font-size:19px;margin-bottom:6px}
+.bx p{margin:0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section class="band" id="beneficios"><div class="wrap">
+  <h2>Beneficios del mate</h2>
+  <p class="lead">Lo que dicen los estudios sobre la yerba mate, contado sin exagerar.</p>
+  <div class="ben">
+    <div class="bx"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Energía y concentración</h3><p>Una taza aporta unos 80 mg de cafeína, parecido a un café. Ayuda a mantenerte alerta en el estudio, el trabajo o la ruta.</p></div>
+    <div class="bx"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19zM5 19l7-7"/></svg></div><h3>Rica en antioxidantes</h3><p>Contiene polifenoles y otros compuestos vegetales con actividad antioxidante. El mate cebado extrae más de ellos que el tereré o el mate cocido.</p></div>
+    <div class="bx"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 13a4 4 0 0 0 8 0"/></svg></div><h3>Corazón, metabolismo y huesos</h3><p>Hay investigaciones que la relacionan con el metabolismo de las grasas, la salud cardiovascular y la densidad ósea. Son resultados prometedores, aunque aún falta más evidencia.</p></div>
+    <div class="bx"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/></svg></div><h3>Un ritual para compartir</h3><p>El mate se toma en ronda: con la familia, los amigos o en la pega. Una pausa para conversar y compartir.</p></div>
+  </div>
+  <p class="note"><strong>Consumo responsable:</strong> ceba con agua caliente, nunca hirviendo (70–80 °C). Por su cafeína, evita tomarlo antes de dormir. El mate no es un tratamiento médico; si estás embarazada, tomas medicamentos o tienes alguna condición de salud, consulta a tu médico. Fuentes: <a href="https://www.nationalgeographicla.com/ciencia/2023/07/que-le-aporta-la-yerba-mate-al-cuerpo" target="_blank" rel="noopener" style="color:var(--pink)">National Geographic</a> y <a href="https://www.healthline.com/nutrition/8-benefits-of-yerba-mate" target="_blank" rel="noopener" style="color:var(--pink)">Healthline</a>.</p>
+</div></section>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:8px}
+.gal img{flex:none;height:clamp(240px,34vw,380px);width:auto;border-radius:20px;scroll-snap-align:start;object-fit:cover}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Mateando por Chile</h2>
+  <div class="gal">
+    <img src="img/atardecer.jpg" alt="Mate El Buen Pastor al atardecer frente al mar">
+    <img src="img/familia.jpg" alt="Las cinco variedades con mates rosado y negro">
+    <img src="img/nieve.jpg" alt="Yerba Tradicional en la nieve">
+    <img src="img/manos.jpg" alt="Bolsas Barbacuá, Menta Boldo y Cedrón Burrito">
+  </div>
+</div></section>
+
+<style>
+.order{background:var(--pink);color:#fff}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.order h2{color:#fff}.order .lead{color:#ffe0ec}
+.sheet{background:var(--card);color:var(--ink);border-radius:24px;padding:20px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln span:last-child{white-space:nowrap;font-weight:700}
+.tot{display:flex;justify-content:space-between;padding-top:14px;font:800 22px Montserrat,sans-serif}
+.saved{color:#2e7d32;font-weight:700;font-size:15px}
+.empty{color:var(--mute);padding:14px 0}
+textarea,input{width:100%;font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink)}
+label{font-weight:700;display:block;margin:14px 0 6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.order .btn.white{background:#fff;color:#d81b60}
+#msg{font-weight:700;min-height:1.5em;margin-top:10px}
+@media(max-width:800px){.order .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band order" id="pedido"><div class="wrap">
+  <div>
+    <h2>Tu pedido</h2>
+    <p class="lead">Agrega yerbas y mates, revisa el total y envíanos el pedido por WhatsApp o cópialo para mandarlo por Instagram. La promo 3 × $12.000 se aplica sola.</p>
+    <div class="sheet" style="margin-top:20px">
+      <div id="lines"></div>
+      <div class="tot"><span>Total</span><span id="total">$0</span></div>
+      <div id="save" class="saved"></div>
+    </div>
+  </div>
+  <div class="sheet">
+    <label for="nom">Nombre</label><input id="nom" autocomplete="name" placeholder="Tu nombre">
+    <label for="dir">Dirección o punto de entrega en Talca</label><input id="dir" placeholder="Calle, número o sector">
+    <label for="txt">Mensaje del pedido</label><textarea id="txt" rows="7" readonly></textarea>
+    <div class="acts">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn ghost" id="copy" type="button">Copiar pedido</button>
+      <button class="btn ghost" id="clear" type="button">Vaciar</button>
+    </div>
+    <div id="msg" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.foot{background:#2a1a20;color:#f7e9ef}
+.foot .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.foot img{width:64px;height:52px;border-radius:10px;object-fit:cover}
+.foot a{color:#ff8ab3}
+</style>
+<footer class="band foot"><div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/logo.png" alt=""><div><strong style="letter-spacing:.12em;font-family:Montserrat">MATEANDO ANDO CHILE</strong><br>Distribuidor de yerba mate El Buen Pastor · Entregas en Talca</div></div>
+  <div>WhatsApp: <span id="waText">agrega tu número</span><br>Instagram: <a href="https://www.instagram.com/mateando.ando.chile/" target="_blank" rel="noopener">@mateando.ando.chile</a></div>
+</div></footer>
+
+<script>
+{
+/* === EDITA AQUÍ: tu número de WhatsApp con código de país, sin + ni espacios. Ej: 56912345678 === */
+const WHATSAPP = "56991232012";
+const PY = 4500, P3 = 12000, PM = 19990;
+const yerbas = [
+ {id:"barbacua",n:"Barbacuá / Tradicional",img:"barbacua.jpg",c:"#e0242f",t:"Sin gluten",d:"Secado artesanal barbacuá de origen guaraní: aroma levemente ahumado, más carácter y sabor. 15 meses de estacionamiento natural.",m:"65% hoja · 25% palo · 10% polvo"},
+ {id:"menta",n:"Menta Boldo",img:"menta.jpg",c:"#2fc9a2",t:"Con hierbas",d:"Menta y boldo en cuidadas proporciones: un blend fresco y aromático con hierbas naturales.",m:"89% yerba · 11% hierbas naturales"},
+ {id:"cedron",n:"Cedrón Burrito",img:"cedron.jpg",c:"#ffd60a",t:"Fría o caliente",d:"Notas cítricas y un dejo alimonado. Estimulante y refrescante: ideal también para tereré.",m:"93% yerba · 7% hierbas naturales"},
+ {id:"suave",n:"Suave",img:"suave.jpg",c:"#7c95d6",t:"Sin gluten",d:"Más liviana y amable, perfecta para quienes empiezan a matear o prefieren un sabor delicado.",m:"70% hoja · 25% palo · 5% polvo"},
+ {id:"serranas",n:"Hierbas Serranas",img:"serranas.jpg",c:"#c9b6e4",t:"100% natural",d:"Con poleo, menta y manzanilla. Sin saborizantes: una mezcla natural, suave y liviana.",m:"Yerba + poleo, menta y manzanilla"}
+];
+const mates = [
+ {id:"m-negro",n:"Mate negro",img:"mate-negro.jpg",c:"#3a3a3a",t:"Bombilla incluida",d:"Acero inoxidable negro mate con logo grabado. Clásico y elegante."},
+ {id:"m-blanco",n:"Mate blanco",img:"mate-blanco.jpg",c:"#ece7e1",t:"Bombilla incluida",d:"Acero inoxidable blanco con logo grabado. Luminoso y fácil de combinar."},
+ {id:"m-rosado",n:"Mate rosado",img:"mate-rosado.jpg",c:"#f4a6c4",t:"Bombilla incluida",d:"Acero inoxidable rosado con base y logo grabado. El favorito de Mateando Ando."}
+];
+const all = [...yerbas.map(x=>({...x,k:"y"})),...mates.map(x=>({...x,k:"m"}))];
+const clp = v => "$" + Math.round(v).toLocaleString("es-CL");
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem("ma-cart")||"{}")||{} }catch(e){ cart = {} }
+const save = () => { try{ localStorage.setItem("ma-cart", JSON.stringify(cart)) }catch(e){} };
+
+const card = x => `<article class="card"><div class="ph" style="--c:${x.c}"><img src="img/${x.img}" alt="${x.n}" loading="lazy"><span class="tag">${x.t}</span></div>
+<div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${x.m?`<span class="mix">${x.m}</span>`:""}
+<div class="row"><span class="price">${clp(x.k==="y"?PY:PM)}</span>
+<div class="qty"><button type="button" data-a="-" data-id="${x.id}" aria-label="Quitar ${x.n}">−</button><span id="q-${x.id}">0</span><button type="button" data-a="+" data-id="${x.id}" aria-label="Agregar ${x.n}">+</button></div></div></div></article>`;
+document.getElementById("yerbaGrid").innerHTML = yerbas.map(x=>card({...x,k:"y"})).join("");
+document.getElementById("mateGrid").innerHTML = mates.map(x=>card({...x,k:"m"})).join("");
+
+function calc(){
+  const ny = yerbas.reduce((s,x)=>s+(cart[x.id]||0),0);
+  const nm = mates.reduce((s,x)=>s+(cart[x.id]||0),0);
+  const yt = Math.floor(ny/3)*P3 + (ny%3)*PY;
+  return {ny,nm,yt,mt:nm*PM,total:yt+nm*PM,saved:ny*PY-yt};
+}
+function render(){
+  const r = calc();
+  all.forEach(x=>{ document.getElementById("q-"+x.id).textContent = cart[x.id]||0 });
+  document.getElementById("count").textContent = r.ny + r.nm;
+  const items = all.filter(x=>cart[x.id]>0);
+  const L = document.getElementById("lines");
+  L.innerHTML = items.length ? items.map(x=>`<div class="ln"><span>${cart[x.id]} × ${x.n}</span><span>${clp(cart[x.id]*(x.k==="y"?PY:PM))}</span></div>`).join("")
+    : `<div class="empty">Aún no agregas productos. Usa los botones + de cada casilla.</div>`;
+  document.getElementById("total").textContent = clp(r.total);
+  document.getElementById("save").textContent = r.saved>0 ? `Promo 3 × $12.000 aplicada: ahorras ${clp(r.saved)}` : (r.ny%3 ? `Agrega ${3-r.ny%3} yerba(s) más para la promo 3 × $12.000` : "");
+  const nom = document.getElementById("nom").value.trim(), dir = document.getElementById("dir").value.trim();
+  const txt = items.length ? `Hola Mateando Ando! Quiero hacer este pedido:\n${items.map(x=>`- ${cart[x.id]} x ${x.n}`).join("\n")}\nTotal: ${clp(r.total)}${r.saved>0?` (promo aplicada)`:""}${nom?`\nNombre: ${nom}`:""}${dir?`\nEntrega: ${dir}`:""}` : "";
+  document.getElementById("txt").value = txt;
+  const wa = document.getElementById("wa");
+  wa.href = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}` : "#pedido";
+  save();
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-id]"); if(!b) return;
+  const id = b.dataset.id; cart[id] = Math.max(0,(cart[id]||0)+(b.dataset.a==="+"?1:-1));
+  if(!cart[id]) delete cart[id]; render();
+});
+["nom","dir"].forEach(i=>document.getElementById(i).addEventListener("input",render));
+const msg = t => { document.getElementById("msg").textContent = t };
+document.getElementById("copy").addEventListener("click", async ()=>{
+  const t = document.getElementById("txt").value; if(!t){ msg("Agrega productos primero."); return }
+  try{ await navigator.clipboard.writeText(t); msg("Pedido copiado. Pégalo en WhatsApp o Instagram.") }
+  catch(e){ const a=document.getElementById("txt"); a.select(); msg("Selecciona y copia el texto del recuadro.") }
+});
+document.getElementById("wa").addEventListener("click", e=>{
+  if(!document.getElementById("txt").value){ e.preventDefault(); msg("Agrega productos primero."); return }
+  if(!WHATSAPP){ e.preventDefault(); msg("Falta configurar el número de WhatsApp. Por ahora usa “Copiar pedido”.") }
+});
+document.getElementById("clear").addEventListener("click", ()=>{ cart = {}; render(); msg("") });
+if(WHATSAPP) document.getElementById("waText").textContent = "+" + WHATSAPP;
+render();
+}
+</script>
+</body>
+</html>
